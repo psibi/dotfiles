@@ -1,4 +1,41 @@
 { nixpkgs, pkgs, unstable-pkgs, lib, ... }:
+let
+  # The Bolt receiver (046d:C548) is not yet handled by hid-logitech-dj, so
+  # the kernel does not expose a power_supply device for this mouse. Query
+  # Solaar instead. It is slow (~17-19s), hence the long bar update interval.
+  mxMasterBattery = pkgs.writeShellApplication {
+    name = "mx-master-battery";
+    runtimeInputs = with pkgs; [ solaar coreutils gnugrep gnused ];
+    text = ''
+      set -euo pipefail
+
+      pct="$(
+        timeout 30 solaar show "MX Master 4" 2>/dev/null \
+          | grep -a '^     Battery:' \
+          | tail -n 1 \
+          | sed -E 's/.*Battery: ([0-9]+)%.*/\1/' \
+          || true
+      )"
+
+      # Mouse is off, disconnected, or Solaar timed out. Hide the block.
+      if ! [[ "$pct" =~ ^[0-9]+$ ]]; then
+        exit 0
+      fi
+
+      if (( pct <= 15 )); then
+        state=Critical
+      elif (( pct <= 30 )); then
+        state=Warning
+      elif (( pct <= 60 )); then
+        state=Info
+      else
+        state=Good
+      fi
+
+      printf '{"text":"%s%%","icon":"mouse","state":"%s"}\n' "$pct" "$state"
+    '';
+  };
+in
 {
   # Custom systemd services
   imports = [  ];
@@ -328,6 +365,14 @@
               format = " $icon $1m ";
             }
             { block = "sound"; }
+            {
+              block = "custom";
+              command = "${mxMasterBattery}/bin/mx-master-battery";
+              interval = 7200;
+              json = true;
+              hide_when_empty = true;
+              format = " $icon $text ";
+            }
             {
               block = "time";
               interval = 60;
