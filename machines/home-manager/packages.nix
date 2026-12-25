@@ -214,7 +214,7 @@ with pkgs; [
   kind
   opencode
   just-lsp
-  biff
+  # biff
   cargo-insta
   fnm
   sibi-dpm

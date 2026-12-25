@@ -220,7 +220,7 @@
   programs.rofi = {
     enable = true;
     location = "center";
-    pass.enable = false;
+    # pass.enable = false;
     theme = "fancy";
     extraConfig = { show-icons = false; };
   };
