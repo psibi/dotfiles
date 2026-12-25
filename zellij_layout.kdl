@@ -1,13 +1,23 @@
+// Default Zellij layout — updated for Zellij 0.46 bar plugins.
+// Ported from the original zellij_layout.kdl:
+// two tiled tabs, each split vertically into one pane on the left
+// and a stack of three panes on the right.
+
 layout {
     default_tab_template {
         pane size=1 borderless=true {
-            plugin location="zellij:tab-bar"
+            plugin location="zellij:bars" {
+                role "tab-bar"
+            }
         }
         children
         pane size=1 borderless=true {
-            plugin location="zellij:status-bar"
+            plugin location="zellij:bars" {
+                role "status-bar"
+            }
         }
     }
+
     tab name="1" {
         pane split_direction="vertical" {
             pane
@@ -18,6 +28,7 @@ layout {
             }
         }
     }
+
     tab name="2" {
         pane split_direction="vertical" {
             pane
