@@ -21,8 +21,12 @@
       monetary = "en_IN";
       time = "en_US.UTF-8";
     };
-    sessionPath = [ "$HOME/.local/bin" "$HOME/.cargo/bin" ];
+    sessionPath = [ "$HOME/.local/bin" "$HOME/.cargo/bin" "$HOME/.local/share/pnpm/bin" ];
     stateVersion = "21.05";
+
+    sessionVariables = {
+      PNPM_HOME = "$HOME/.local/share/pnpm";
+    };
 
     packages = import ../packages.nix {
       pkgs = pkgs;
