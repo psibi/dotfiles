@@ -1,3 +1,4 @@
+;; -*- lexical-binding: t; -*-
 (use-package just-mode
   :ensure t
   :bind

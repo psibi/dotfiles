@@ -1,3 +1,4 @@
+;; -*- lexical-binding: t; -*-
 (require 'auth-source)
 
 (use-package gptel

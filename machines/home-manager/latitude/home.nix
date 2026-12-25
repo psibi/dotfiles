@@ -362,6 +362,8 @@
 
   services.mako.enable = true;
 
+  services.polkit-gnome.enable = true;
+
   programs.ssh = {
     enable = true;
     enableDefaultConfig = false;

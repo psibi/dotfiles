@@ -1,3 +1,4 @@
+;; -*- lexical-binding: t; -*-
 ;; ------------------------
 ;; Useful utility functions
 ;; ------------------------

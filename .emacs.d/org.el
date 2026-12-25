@@ -1,3 +1,4 @@
+;; -*- lexical-binding: t; -*-
 (use-package org
   :ensure t
   :bind (("C-c c" . org-capture))

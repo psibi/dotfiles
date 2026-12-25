@@ -1,3 +1,4 @@
+;; -*- lexical-binding: t; -*-
 (require 'lsp-mode)
 
 (use-package daml-mode

@@ -1,3 +1,4 @@
+;; -*- lexical-binding: t; -*-
 ;; My Emacs configuration
 ;; Author: Sibi <sibi@psibi.in>
 ;; File path: ~/.emacs.d/init.el
@@ -457,7 +458,7 @@
   :bind-keymap
   ("C-c p" . projectile-command-map)
   :config
-  (projectile-global-mode)
+  (projectile-mode +1)
   :custom
   (projectile-enable-caching t))
 
@@ -715,7 +716,7 @@
 (use-package auth-source
   :ensure nil
   :custom
-  (auth-sources ("~/.authinfo" "~/.authinfo.gpg")))
+  (auth-sources '("~/.authinfo" "~/.authinfo.gpg")))
 
 (use-package forge
   :after magit

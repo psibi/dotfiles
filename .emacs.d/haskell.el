@@ -1,3 +1,4 @@
+;; -*- lexical-binding: t; -*-
 (use-package haskell-mode
   :ensure t
   :after (lsp-mode)
